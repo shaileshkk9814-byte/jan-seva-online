@@ -251,7 +251,7 @@ document.getElementById("requestForm").addEventListener("submit", async function
     document.getElementById("requestForm").reset();
   } catch(error) {
     console.error(error);
-    result.textContent = "Request सेव नहीं हुई। कृपया दोबारा कोशिश करें।";
+    result.textContent = "Error: " + error.message;
   } finally {
     btn.disabled = false;
   }
