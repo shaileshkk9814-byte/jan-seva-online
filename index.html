@@ -190,6 +190,74 @@ async function googleLogin() {
   Continue with Google
 </button>
 
+<h2>अपनी Request भेजें</h2>
+
+<form id="requestForm">
+  <input id="name" type="text" placeholder="पूरा नाम" required>
+  <input id="phone" type="tel" placeholder="मोबाइल नंबर" required>
+  <input id="email" type="email" placeholder="Gmail">
+  
+  <select id="service" required>
+    <option value="">सेवा चुनें</option>
+    <option>PAN कार्ड</option>
+    <option>आय प्रमाण पत्र</option>
+    <option>अन्य सेवा</option>
+  </select>
+
+  <textarea id="message" placeholder="अपनी जानकारी लिखें"></textarea>
+
+  <button id="submitBtn" type="submit">Request Submit करें</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+const SUPABASE_URL = "https://dtdhpbafakbyccembqss.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
+
+document.getElementById("requestForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById("submitBtn");
+  const result = document.getElementById("result");
+  btn.disabled = true;
+  result.textContent = "Request सेव हो रही है...";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/customer_requests",
+      {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          full_name: document.getElementById("name").value.trim(),
+          mobile: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim() || null,
+          service: document.getElementById("service").value,
+          message: document.getElementById("message").value.trim(),
+          status: "New"
+        })
+      }
+    );
+
+    if (!response.ok) throw new Error(await response.text());
+
+    result.textContent = "आपकी Request सफलतापूर्वक सेव हो गई!";
+    document.getElementById("requestForm").reset();
+  } catch(error) {
+    console.error(error);
+    result.textContent = "Request सेव नहीं हुई। कृपया दोबारा कोशिश करें।";
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+
 </body>
 </html>
 
