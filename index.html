@@ -162,6 +162,34 @@ btn.disabled = false;
 });
 </script>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "YAHAN_APNA_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YAHAN_APNI_SUPABASE_ANON_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,https://dtdhpbafakbyccembqss.supabase.co/rest/v1/
+  SUPABASE_ANON_KEYsb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG
+);
+
+async function googleLogin() {
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (error) alert(error.message);
+}
+</script>
+
+<button onclick="googleLogin()">
+  Continue with Google
+</button>
+
 </body>
 </html>
 
