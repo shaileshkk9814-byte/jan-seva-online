@@ -93,7 +93,7 @@ input,select,textarea{box-sizing:border-box;width:100%;padding:12px;margin:8px 0
 </footer>
 
 <script>
-const SUPABASE_URL = "https://dtdhpbafakbyccembqss.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://dtdhpbafakbyccembqss.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
 
 document.getElementById("requestForm").addEventListener("submit", async function(e) {
@@ -152,7 +152,10 @@ throw new Error(error);
 result.textContent = "आपकी Request सफलतापूर्वक सेव हो गई!";
 document.getElementById("requestForm").reset();
 
-result.textContent = "Error: " + error.message;
+catch(error) {
+  console.error(error);
+  result.textContent = "Error: " + error.message;
+}
 } finally {
 btn.disabled = false;
 }
@@ -163,13 +166,11 @@ btn.disabled = false;
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://dtdhpbafakbyccembqss.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,https://dtdhpbafakbyccembqss.supabase.co/rest/v1/
-  SUPABASE_ANON_KEYsb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG
-);
+  SUPABASE_URL,
+SUPABASE_ANON_KEY
 
 async function googleLogin() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
