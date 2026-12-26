@@ -59,6 +59,40 @@ p{line-height:1.6}
 <footer>
 <p>© 2026 Jan Seva Online</p>
 <p>यह एक स्वतंत्र सहायता वेबसाइट है, सरकारी वेबसाइट नहीं।</p>
+
+<div class="card">
+<h3>ग्राहक सहायता फॉर्म</h3>
+<form id="requestForm">
+<label>आपका नाम</label><br>
+<input type="text" id="name" placeholder="अपना नाम लिखें" required style="width:95%;padding:12px;margin:8px 0"><br>
+
+<label>मोबाइल नंबर</label><br>
+<input type="tel" id="phone" placeholder="10 अंकों का मोबाइल नंबर" pattern="[0-9]{10}" required style="width:95%;padding:12px;margin:8px 0"><br>
+
+<label>कौन सी सेवा चाहिए?</label><br>
+<select id="service" required style="width:100%;padding:12px;margin:8px 0">
+<option value="">सेवा चुनें</option>
+<option>PAN Card</option>
+<option>आय प्रमाण पत्र</option>
+<option>निवास प्रमाण पत्र</option>
+<option>जन्म प्रमाण पत्र</option>
+<option>Driving Licence</option>
+</select><br>
+
+<button type="submit">WhatsApp पर अनुरोध भेजें</button>
+</form>
+</div>
+<script>
+document.getElementById("requestForm").addEventListener("submit",function(e){
+e.preventDefault();
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let service=document.getElementById("service").value;
+let message="नया ग्राहक अनुरोध:%0Aनाम: "+encodeURIComponent(name)+"%0Aमोबाइल: "+encodeURIComponent(phone)+"%0Aसेवा: "+encodeURIComponent(service);
+window.open("https://wa.me/?text="+message,"_blank");
+});
+</script>
+
 </footer>
 </body>
 </html>
