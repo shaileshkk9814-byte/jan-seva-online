@@ -130,7 +130,6 @@ SUPABASE_URL + "/rest/v1/customer_requests",
 method: "POST",
 headers: {
 "apikey": SUPABASE_KEY,
-"Authorization": "Bearer " + SUPABASE_KEY,
 "Content-Type": "application/json",
 "Prefer": "return=minimal"
 },
@@ -153,9 +152,7 @@ throw new Error(error);
 result.textContent = "आपकी Request सफलतापूर्वक सेव हो गई!";
 document.getElementById("requestForm").reset();
 
-} catch(error) {
-console.error(error);
-result.textContent = "Request सेव नहीं हुई। Supabase Settings चेक करें।";
+result.textContent = "Error: " + error.message;
 } finally {
 btn.disabled = false;
 }
