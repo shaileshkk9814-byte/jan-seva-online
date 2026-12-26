@@ -245,7 +245,7 @@ document.getElementById("requestForm").addEventListener("submit", async function
     );
 
     if (!response.ok) throw new Error(await response.text());
-
+console.log("Supabase response:", response.status, await response.clone().text());
     result.textContent = "आपकी Request सफलतापूर्वक सेव हो गई!";
     document.getElementById("requestForm").reset();
   } catch(error) {
