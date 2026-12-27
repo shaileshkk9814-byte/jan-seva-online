@@ -89,108 +89,101 @@ input,select,textarea{box-sizing:border-box;width:100%;padding:12px;margin:8px 0
 </div>
 
 <footer>
-<p>© 2026 Jan Seva Online</p>
-<p>यह एक स्वतंत्र सहायता वेबसाइट है, सरकारी वेबसाइट नहीं।</p>
+  <p>© 2026 जन सेवा ऑनलाइन</p>
 </footer>
 
-<script>
-const SUPABASE_URL = "https://dtdhpbafakbyccembqss.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
+   <script>
+    const SUPABASE_URL = "https://" + "dtdhpbafakbyccembqss.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
 
-document.getElementById("requestForm").addEventListener("submit", async function(e) {
-e.preventDefault();
+    document.getElementById("requestForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+      const result = document.getElementById("result");
+      const btn = document.getElementById("submitBtn");
 
-const name = document.getElementById("name").value.trim();
-const phone = document.getElementById("phone").value.trim();
-const email = document.getElementById("email").value.trim();
-const service = document.getElementById("service").value;
-const message = document.getElementById("message").value.trim();
+      const whatsappText =
+        "नया ग्राहक अनुरोध:\nनाम: " + name +
+        "\nमोबाइल: " + phone +
+        "\nEmail: " + email +
+        "\nसेवा: " + service +
+        "\nजानकारी: " + message;
 
-const result = document.getElementById("result");
-const btn = document.getElementById("submitBtn");
+      const whatsappTab = window.open(
+        "https://" + "wa.me/919336699814?text=" + encodeURIComponent(whatsappText),
+        "_blank"
+      );
 
-const whatsappText =
-"नया ग्राहक अनुरोध:\nनाम: " + name +
-"\nमोबाइल: " + phone +
-"\nEmail: " + email +
-"\nसेवा: " + service +
-"\nजानकारी: " + message;
+      btn.disabled = true;
+      result.textContent = "आपकी Request सेव हो रही है...";
 
-const whatsappTab = window.open(
-  "https://wa.me/919336699814?text=" + encodeURIComponent(whatsappText),
-  "_blank"
-);
+      try {
+        const response = await fetch(
+          SUPABASE_URL + "/rest/v1/customer_requests",
+          {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+              full_name: name,
+              mobile: phone,
+              email: email || null,
+              service: service,
+              message: message,
+              status: "New"
+            })
+          }
+        );
 
-btn.disabled = true;
-result.textContent = "आपकी Request सेव हो रही है...";
+        if (!response.ok) {
+          const error = await response.text();
+          throw new Error(error);
+        }
 
-try {
-const response = await fetch(
-SUPABASE_URL + "/rest/v1/customer_requests",
-{
-method: "POST",
-headers: {
-"apikey": SUPABASE_KEY,
-"Content-Type": "application/json",
-"Prefer": "return=minimal"
-},
-body: JSON.stringify({
-full_name: name,
-mobile: phone,
-email: email || null,
-service: service,
-message: message,
-status: "New"
-})
-}
-);
+        result.textContent = "आपकी Request सफलतापूर्वक सेव हो गई!";
+        document.getElementById("requestForm").reset();
+      } catch (error) {
+        console.error(error);
+        result.textContent = "Error: " + error.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+  <script>
+  const s = document.createElement('script');
+  s.src = "https://" + "cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  s.onload = () => {
+    const SUPABASE_ANON_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
+    window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  };
+  document.head.appendChild(s);
 
-if (!response.ok) {
-const error = await response.text();
-throw new Error(error);
-}
-
-result.textContent = "आपकी Request सफलतापूर्वक सेव हो गई!";
-document.getElementById("requestForm").reset();
-
-catch(error) {
-  console.error(error);
-  result.textContent = "Error: " + error.message;
-}
-} finally {
-btn.disabled = false;
-}
-});
-</script>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_ANON_KEY = "sb_publishable_Wx55QI8zo1Va6RllCffm0w_0xj63AHG";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-SUPABASE_ANON_KEY
-
-async function googleLogin() {
-  const { error } = await supabaseClient.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: window.location.origin
+  async function googleLogin() {
+    if (!window.supabaseClient) {
+      alert("कृपया एक सेकंड रुकें, पेज लोड हो रहा है...");
+      return;
     }
-  });
-
-  if (error) alert(error.message);
-}
+    const { error } = await window.supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+    if (error) alert(error.message);
+  }
 </script>
 
 <button onclick="googleLogin()">
   Continue with Google
 </button>
-
-
-
 </body>
 </html>
 
